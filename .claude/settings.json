@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Volumes/Indiibot/playwright-mcp/cli.js",
+        "--cdp-endpoint",
+        "http://localhost:9222",
+        "--image-responses",
+        "allow"
+      ]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "mcp__playwright__*"
+    ]
+  }
+}
