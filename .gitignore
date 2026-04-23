@@ -1,0 +1,7 @@
+output/
+.playwright-mcp/
+._*
+.DS_Store
+SESSION-RESUME.md
+*.log
+node_modules/
