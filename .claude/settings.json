@@ -1,21 +1,8 @@
 {
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": [
-        "@playwright/mcp@latest",
-        "--browser",
-        "chrome",
-        "--user-data-dir",
-        "/Users/fenildhorajiya/.chrome-higgsfield",
-        "--image-responses",
-        "allow"
-      ]
-    }
-  },
   "permissions": {
     "allow": [
-      "mcp__playwright__*"
+      "mcp__playwright__*",
+      "mcp__higgsfield__*"
     ]
   }
 }

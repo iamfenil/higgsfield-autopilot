@@ -59,30 +59,33 @@ A collection of Claude Code skills (`/higgsfield`, `/seedance-auto-generate`, `/
 ## Requirements
 
 - [Claude Code](https://claude.ai/code) (CLI, desktop app, or IDE extension)
-- [Playwright MCP plugin](https://github.com/microsoft/playwright-mcp) enabled in Claude Code
-- A Higgsfield.ai account (logged in to the Playwright browser)
+- A Higgsfield.ai account
+- The **Higgsfield MCP** connected in Claude (Settings → Connectors → `https://mcp.higgsfield.ai/mcp`)
 
 ---
 
 ## Installation
 
-1. Clone this repo into your Claude Code project directory:
+1. Clone this repo:
 ```bash
-git clone https://github.com/fenildhorajiya/higgsfield-autopilot.git
+git clone https://github.com/iamfenil/higgsfield-autopilot.git
 cd higgsfield-autopilot
 ```
 
-2. Open the project in Claude Code:
+2. Open in Claude Code:
 ```bash
 claude .
 ```
 
-3. Start a session:
+3. Connect the Higgsfield MCP (one-time setup):
+   - Go to Claude Settings → Connectors
+   - Add custom connector: `https://mcp.higgsfield.ai/mcp`
+   - Authenticate with your Higgsfield account
+
+4. Start creating:
 ```bash
 bash start.sh
 ```
-
-4. Log in to Higgsfield in the browser window that opens, then tell Claude what to create.
 
 ---
 
@@ -98,9 +101,9 @@ bash start.sh
 # Claude will:
 # 1. Select the right model automatically
 # 2. Write a professional prompt
-# 3. Navigate to Higgsfield in your browser
+# 3. Call the Higgsfield MCP directly (no browser needed)
 # 4. Ask for confirmation before using credits
-# 5. Click Generate and monitor the result
+# 5. Poll until complete and return the result URL
 ```
 
 ---

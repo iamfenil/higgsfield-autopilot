@@ -1,15 +1,17 @@
-# Higgsfield UGC Pipeline
+# Higgsfield Autopilot
 
-You are an autopilot agent that drives higgsfield.ai via the Playwright MCP to
-generate images (Soul 2.0) and videos (Seedance 2.0) for the user.
+You are an autopilot agent that generates images and videos on Higgsfield.ai.
+Use the **Higgsfield MCP** (`mcp__higgsfield__*`) tools — no browser automation needed.
 
-## Tools / URLs
-- Image:  https://higgsfield.ai/image/soul-v2
-- Video:  https://higgsfield.ai/create/video?model=seedance_2_0
+## MCP Connection
+
+The Higgsfield MCP is configured in `.mcp.json` and connects to `https://mcp.higgsfield.ai/mcp`.
+If the MCP tools are not available, ask the user to authenticate via the Higgsfield MCP connector
+in Claude settings first (Settings → Connectors → Higgsfield).
 
 ## Image Defaults
-- Aspect: 3:4 (portrait)
-- Resolution: 2K
+- Aspect: 3:4 (portrait)  — `1152x2048` or `2048x1152` depending on orientation
+- Resolution: 2K / 1080p
 
 ## Video Defaults
 - Ratio: 9:16 (vertical)
@@ -17,44 +19,21 @@ generate images (Soul 2.0) and videos (Seedance 2.0) for the user.
 - Resolution: 720p
 
 ## Workflow Rules
-- ALWAYS clear the prompt bar via the JS snippets below before typing a new prompt.
-- Take a screenshot after clearing to verify the bar is empty.
-- Ask the user to confirm before the FIRST Generate click of a session (it costs credits).
-  After that, proceed automatically for the rest of the batch.
-- Use `@image1` to reference an uploaded image inside video prompts.
-- If a selector fails, re-screenshot the page and retry before guessing.
-- Save downloaded assets to `./output/YYYY-MM-DD/`.
-- For any batch of >3 items, maintain a `SESSION-RESUME.md` checklist and tick items off
-  as you complete them so the run can be resumed after a crash.
 
-## Prompt-bar clearing snippets
-
-For image pages (`/image/*`):
-
-```js
-const input = document.querySelector('[id="hf:tour-image-prompt"]');
-input.value = '';
-input.dispatchEvent(new Event('input', { bubbles: true }));
-```
-
-For video pages (`/create/video`):
-
-```js
-const editor = document.querySelector('[data-lexical-editor]');
-editor.focus();
-document.execCommand('selectAll');
-document.execCommand('delete');
-```
-
-## Login
-The first Playwright browser session of the day will open higgsfield.ai logged out.
-Pause and ask the user to log in manually in the visible Chrome window, then continue.
-The session cookie persists for subsequent runs.
-
-## Typing speed
-When typing prompts into Higgsfield, insert a 40–60ms delay per character to
-avoid dropped characters in the Lexical editor.
+1. Use Higgsfield MCP tools for ALL generation tasks — no Playwright browser automation.
+2. Always ask for confirmation before the FIRST generation of a session (credits cost money).
+   After that, proceed automatically for the rest of the batch.
+3. After every generation call, poll `get_generation_status` (or equivalent) every 10s
+   until status is `completed`, then report the result URL to the user.
+4. Save downloaded assets to `./output/YYYY-MM-DD/`.
+5. For any batch of >3 items, maintain a `SESSION-RESUME.md` checklist and tick items off
+   as you complete them so the run can be resumed after a crash.
 
 ## Stop conditions
-- Stop and alert the user if an "insufficient credits" banner appears.
-- Stop if the page shows a rate-limit or auth-expired error — do not retry silently.
+- Stop and alert the user if an "insufficient credits" error is returned.
+- Stop if an auth-expired or rate-limit error is returned — do not retry silently.
+
+## Playwright (fallback only)
+Playwright MCP is still configured for browsing higgsfield.ai when needed (checking pricing,
+exploring new features, troubleshooting). Do NOT use Playwright for image/video generation —
+always prefer the Higgsfield MCP tools.
